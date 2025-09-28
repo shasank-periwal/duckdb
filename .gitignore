@@ -5,7 +5,8 @@ __pycache__/
 
 # C extensions
 *.so
-
+.aws-sam/
+/duckdb/
 # Distribution / packaging
 .Python
 build/

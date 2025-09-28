@@ -1,0 +1,9 @@
+version = 0.1
+[default.deploy.parameters]
+stack_name = "duckdb"
+resolve_s3 = true
+s3_prefix = "duckdb"
+region = "ap-south-1"
+profile = "shasankaws"
+capabilities = "CAPABILITY_IAM"
+image_repositories = []

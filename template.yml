@@ -1,0 +1,42 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  AWS Lambda function with DuckDB dependency, built from requirements.txt
+
+Globals:
+  Function:
+    Runtime: python3.11
+    MemorySize: 512
+    Timeout: 60
+    Environment:
+      Variables:
+        HOME: /tmp
+
+Resources:
+  DuckDBLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: DuckDBDependencies
+      CompatibleRuntimes:
+        - python3.11
+      ContentUri: ./DuckDBLayerSource/
+      RetentionPolicy: Delete
+
+  DuckDBFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: duckdb-iceberg
+      CodeUri: .
+      Handler: lambda_function.lambda_handler
+      Architectures:
+        - x86_64
+      Runtime: python3.11 # Must match the layer's CompatibleRuntimes
+      Policies:
+        - AWSLambdaBasicExecutionRole
+      Layers:
+        - !Ref DuckDBLayer
+
+Outputs:
+  DuckDBFunctionArn:
+    Description: ARN of the DuckDB Lambda function
+    Value: !GetAtt DuckDBFunction.Arn
